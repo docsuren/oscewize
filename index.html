@@ -353,6 +353,25 @@ details.cd .links a,.gls .links a{font:600 .72rem var(--mono);background:var(--a
 @media print{body:not(.printing) .sact{display:none}}
 .tabs a{padding:8px 9px;font-size:.87rem}
 @media(min-width:901px) and (max-width:1420px){.brand small{display:none}}
+/* forum and feedback (v2.2) */
+.fform{gap:12px}.fform h3{font-size:1.05rem}
+.frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 10px}
+.fsrch{flex:1 1 200px;min-width:0;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:0 10px}
+#fbox{display:grid;gap:10px}
+.fpost{gap:10px}.fph{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fph .chips{margin-right:4px}
+a.chip{text-decoration:none;color:var(--accent)}.chip.ft{background:var(--accent-soft);color:var(--accent-deep)}
+.fmsg{white-space:normal;overflow-wrap:anywhere}
+.freply{border-left:4px solid var(--green);background:var(--sunk);border-radius:8px;padding:8px 12px}.freply b{font-size:.82rem;color:var(--green)}
+.fkid{margin-left:18px;padding-left:12px;border-left:2px solid var(--line);display:grid;gap:4px}
+.frep{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.frate{border:0;padding:0;margin:0;display:flex;gap:6px;flex-wrap:wrap}.frate legend{margin-bottom:4px}
+.frate label{display:inline-flex}.frate input{position:absolute;opacity:0;width:1px;height:1px}
+.frate span{border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);background:var(--surface)}
+.frate input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.frate input:focus-visible+span{outline:2px solid var(--accent)}
+.hpot{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media print{.fform,.fbar,[data-freply]{display:none}}
 </style>
 <meta name="description" content="OSCEwize: 222 OSCE and OSPE stations in Community Medicine for MBBS and MD, with step-by-step marks, how-to notes, calculators, datasets, definitions and a mock circuit timer. Works offline. A WizeLabs initiative of WizeLabs Health. Created and compiled by Dr Surendran Venkataraman and Dr Angusubalakshmi Rajasivachalam.">
 <meta name="author" content="Dr Surendran Venkataraman, Dr Angusubalakshmi Rajasivachalam">
@@ -3180,7 +3199,7 @@ var GLOSS=[
 
 /* OSCEwize – user interface. Data come from ug1.js, ug2.js, pg1.js, pg2.js, refs.js and extras.js. */
 (function(){
-var APP={name:"OSCEwize",tag:"OSCE & OSPE · Community Medicine",version:"2.1",released:"December 2026"};
+var APP={name:"OSCEwize",tag:"OSCE & OSPE · Community Medicine",version:"2.2",released:"December 2026"};
 var BUILD=window.OSW_BUILD||"artifact",SITE="https://docsuren.github.io/oscewize/";
 var AUTHORS="Dr Surendran Venkataraman and Dr Angusubalakshmi Rajasivachalam";
 var CREDIT="Created and compiled by "+AUTHORS;
@@ -3369,7 +3388,7 @@ function V_station(code){
  var chains=CHAINS[s.lv].filter(function(c){return c[2].concat(c[3]).indexOf(s.c)>=0;});
  var calcs=CALC_MAP[s.c]||[],gl=glossFor(s),nb=0;
  function H2(t){nb++;return '<h2><span class="sno">'+nb+'</span>'+t+'</h2>';}
- var h='<header class="sh"><span class="code">'+s.c+' · '+esc(L.name)+' · '+esc(d.t)+'</span><h1>'+esc(s.t)+'</h1><div class="chips">'+tyChip(s.ty)+'<span class="chip t">'+s.min+' minutes</span><span class="chip t">'+s.mk+' marks</span>'+srcChip(s.src)+(s.f?'<span class="chip">'+esc(s.f)+'</span>':'')+'</div><div class="sact"><button class="btn sm" type="button" id="sSave" aria-pressed="'+(isSaved(s.c)?'true':'false')+'">'+(isSaved(s.c)?'★ Saved':'☆ Save')+'</button>'+(BUILD==="apk"?'':'<button class="btn sm" type="button" id="sPrint">Print sheets</button>')+'<button class="btn sm" type="button" id="sLink">Copy link</button></div><p class="map">Mapped to: '+esc(s.m)+(s.x?' · Extends '+s.x.split(", ").map(function(c){return c.indexOf(" to ")>0?esc(c):link(c);}).join(", "):'')+'</p>'+
+ var h='<header class="sh"><span class="code">'+s.c+' · '+esc(L.name)+' · '+esc(d.t)+'</span><h1>'+esc(s.t)+'</h1><div class="chips">'+tyChip(s.ty)+'<span class="chip t">'+s.min+' minutes</span><span class="chip t">'+s.mk+' marks</span>'+srcChip(s.src)+(s.f?'<span class="chip">'+esc(s.f)+'</span>':'')+'</div><div class="sact"><button class="btn sm" type="button" id="sSave" aria-pressed="'+(isSaved(s.c)?'true':'false')+'">'+(isSaved(s.c)?'★ Saved':'☆ Save')+'</button>'+(BUILD==="apk"?'':'<button class="btn sm" type="button" id="sPrint">Print sheets</button>')+'<button class="btn sm" type="button" id="sLink">Copy link</button><a class="btn sm" href="#forum:'+s.c+'">Discuss</a><a class="btn sm" href="#feedback:'+s.c+'">Report a correction</a></div><p class="map">Mapped to: '+esc(s.m)+(s.x?' · Extends '+s.x.split(", ").map(function(c){return c.indexOf(" to ")>0?esc(c):link(c);}).join(", "):'')+'</p>'+
   '<nav class="toc" aria-label="On this page">'+(s.ds?'<a href="#p-data">Dataset</a>':'')+'<a href="#p-proc">Process and marks</a>'+(calcs.length?'<a href="#p-calc">Interpret a value</a>':'')+'<a href="#p-int">How to interpret</a>'+(gl.length?'<a href="#p-def">Definitions</a>':'')+'<a href="#p-ans">Scenario and answer</a><a href="#p-ref">References</a></nav></header>';
  h+='<div class="bench"><div class="col">';
  h+='<section class="instr" aria-label="Candidate instruction"><div class="row"><span class="lab">Candidate instruction · '+s.min+' minutes</span><button class="btn sm" id="cpInstr" type="button">Copy card</button></div><p>'+esc(s.k)+'</p></section>';
@@ -3478,8 +3497,80 @@ function V_about(){crumb([["Home","#home"],["About"]]);
  '<div class="card"><h3>Disclaimer</h3><p class="note">For teaching and assessment in Community Medicine. Clinical values and schedules follow the cited guidelines at the time of compilation; always confirm against the latest national guidelines before use in patient care.</p></div></section>'+suiteBlock();}
 function V_404(){crumb([["Home","#home"],["Not found"]]);return '<section class="card"><h2>Page not found</h2><p class="note">The link may be out of date. <a href="#home">Go to the home page</a>.</p></section>';}
 
+/* ---------- forum and feedback (Google Apps Script set up by WizeLabs; address = "api" in config.json) ---------- */
+var FTYPES=["Question","Discussion","Station idea","Correction"],FBTOPICS=["Suggestion","Error in a station","Something is not working","New station request","Praise","Other"],FBROLES=["UG student","PG student","Faculty","Other"];
+var FM={api:null,posts:null,err:"",loading:false,type:"",q:"",open:""};
+function apiOk(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/[\w\/-]*$/.test(u);}
+function withApi(cb){if(FM.api!==null){cb(FM.api);return;}
+ if(BUILD==="artifact"){FM.api="";cb("");return;}
+ fetch((window.OSW_CFG_URL||((BUILD==="web"?"":SITE)+"config.json"))+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){FM.api=j&&apiOk(String(j.api||""))?j.api:"";cb(FM.api);}).catch(function(){cb(null);});}
+function fsend(d,cb){withApi(function(api){if(!api){cb({error:"net"});return;}d.ver=APP.version;d.build=BUILD;
+ fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(cb).catch(function(){cb({error:"net"});});});}
+function ferr(e){return e==="short"?"Please write a little more (at least a few words).":e==="busy"?"The forum has received many messages this hour. Please try again later.":"Could not send. Check the internet connection and try again; your text is still here.";}
+function stationOpts(sel){return '<option value="">General (no particular station)</option>'+["ug","pg"].map(function(lv){return '<optgroup label="'+LEVELS[lv].name+'">'+ORDER.filter(function(c){return ST[c].lv===lv;}).map(function(c){return '<option value="'+c+'"'+(c===sel?' selected':'')+'>'+c+' · '+esc(ST[c].t.length>60?ST[c].t.slice(0,58)+'…':ST[c].t)+'</option>';}).join("")+'</optgroup>';}).join("");}
+function webOnly(what){return '<div class="interp">The '+what+' works on the '+APP.name+' website and in the Android app, which can reach the internet. <a class="btn sm pri" style="margin-left:6px" href="'+SITE+'#'+(what==="forum"?"forum":"feedback")+'">Open it on the website</a></div>';}
+function hp(){return '<label class="hpot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>';}
+function V_forum(code){crumb([["Home","#home"],["Forum"]]);if(code&&!ST[code])code="";FM.station=code||"";FM.q="";FM.type="";FM.open="";
+ var h='<section class="sec"><div class="sec-h"><div><p class="eyebrow">Forum</p><h2>Discussion forum</h2></div><p>Ask about a station, discuss how it is run and marked, suggest a new station or point out a correction. A moderator from WizeLabs approves each post before it appears. Please do not post the personal details of patients or students. For a private message to the authors, use <a href="#feedback'+(code?':'+code:'')+'">Feedback</a>.</p></div>';
+ if(BUILD==="artifact")return h+webOnly("forum")+'</section>';
+ h+='<form class="card fform" id="fpost" novalidate><h3>New post</h3><div class="cf">'+
+  '<label class="fl">Type<select name="type">'+FTYPES.map(function(t){return '<option>'+t+'</option>';}).join("")+'</select></label>'+
+  '<label class="fl">Your name <small>(optional)</small><input name="name" maxlength="60" value="'+esc(store("nick")||"")+'" autocomplete="name"></label>'+
+  '<label class="fl wide">Station <small>(optional)</small><select name="station">'+stationOpts(code)+'</select></label>'+
+  '<label class="fl wide">Message<textarea name="msg" rows="4" maxlength="2000" required placeholder="Write your question or comment"></textarea></label>'+hp()+'</div>'+
+  '<div class="frow"><button class="btn pri" type="submit">Send for moderation</button><span class="note fstat" aria-live="polite"></span></div></form>'+
+  '<div class="fbar"><div class="chips" role="group" aria-label="Filter by type">'+[""].concat(FTYPES).map(function(t){return '<button class="btn sm'+(FM.type===t?' pri':'')+'" type="button" data-ft="'+t+'">'+(t||"All")+'</button>';}).join("")+'</div>'+
+  '<input class="fsrch" id="fq" type="search" placeholder="Search the forum" aria-label="Search the forum" value="'+esc(FM.q)+'"><button class="btn sm" type="button" id="frefresh">Refresh</button></div>'+
+  (code?'<p class="note">Showing posts on <a href="#'+ST[code].id+'"><code>'+code+'</code> '+esc(ST[code].t)+'</a> · <a href="#forum">Show all posts</a></p>':'')+
+  '<div id="fbox" aria-live="polite"><p class="note">Loading posts…</p></div></section>';
+ setTimeout(function(){wireForum(code);},0);return h;}
+function postCard(p,kids){var s=ST[p.station];
+ return '<article class="card fpost" id="fp-'+esc(p.id)+'"><div class="fph"><span class="chips"><span class="chip ft">'+esc(p.type||"Post")+'</span>'+(s?'<a class="chip" href="#'+s.id+'">'+p.station+'</a>':'')+'</span><b>'+esc(p.name||"Anonymous")+'</b><span class="note">'+esc(p.date)+'</span></div>'+
+ '<p class="fmsg">'+esc(p.msg).replace(/\n/g,"<br>")+'</p>'+(p.reply?'<div class="freply"><b>WizeLabs reply</b><p>'+esc(p.reply).replace(/\n/g,"<br>")+'</p></div>':'')+
+ kids.map(function(k){return '<div class="fkid"><div class="fph"><b>'+esc(k.name||"Anonymous")+'</b><span class="note">'+esc(k.date)+'</span></div><p class="fmsg">'+esc(k.msg).replace(/\n/g,"<br>")+'</p>'+(k.reply?'<div class="freply"><b>WizeLabs reply</b><p>'+esc(k.reply).replace(/\n/g,"<br>")+'</p></div>':'')+'</div>';}).join("")+
+ (FM.open===p.id?'<form class="frep" data-parent="'+esc(p.id)+'" novalidate><label class="fl">Your name <small>(optional)</small><input name="name" maxlength="60" value="'+esc(store("nick")||"")+'"></label><label class="fl">Reply<textarea name="msg" rows="3" maxlength="2000" required></textarea></label>'+hp()+'<div class="frow"><button class="btn sm pri" type="submit">Send reply for moderation</button><button class="btn sm" type="button" data-fclose>Cancel</button><span class="note fstat" aria-live="polite"></span></div></form>':'<div><button class="btn sm" type="button" data-freply="'+esc(p.id)+'">Reply</button></div>')+'</article>';}
+function drawPosts(){var box=$("#fbox");if(!box)return;
+ if(FM.loading&&!FM.posts){box.innerHTML='<p class="note">Loading posts…</p>';return;}
+ if(FM.err){box.innerHTML='<div class="interp">'+FM.err+' <button class="btn sm" type="button" id="fretry">Try again</button></div>';var r=$("#fretry");if(r)r.addEventListener("click",function(){loadPosts(true);});return;}
+ var P=FM.posts||[],q=FM.q.toLowerCase(),top=P.filter(function(p){return !p.parent;}),kidsOf={};
+ P.forEach(function(p){if(p.parent)(kidsOf[p.parent]=kidsOf[p.parent]||[]).unshift(p);});
+ var L=top.filter(function(p){var kids=kidsOf[p.id]||[];return (!FM.type||p.type===FM.type)&&(!FM.station||p.station===FM.station)&&(!q||(p.msg+" "+p.name+" "+p.station+" "+(p.reply||"")+" "+kids.map(function(k){return k.msg;}).join(" ")).toLowerCase().indexOf(q)>=0);});
+ box.innerHTML=L.length?'<p class="note">'+L.length+' post'+(L.length===1?'':'s')+'</p>'+L.map(function(p){return postCard(p,kidsOf[p.id]||[]);}).join(""):'<p class="note">'+(P.length?'No posts match.':'No posts yet. Be the first to ask a question.')+'</p>';
+ $$("[data-freply]",box).forEach(function(b){b.addEventListener("click",function(){FM.open=b.dataset.freply;drawPosts();var t=$('.frep textarea',box);if(t)t.focus();});});
+ $$("[data-fclose]",box).forEach(function(b){b.addEventListener("click",function(){FM.open="";drawPosts();});});
+ $$(".frep",box).forEach(function(f){wireSend(f,function(){return {kind:"post",parent:f.dataset.parent};},function(){FM.open="";});});}
+function loadPosts(force){if(FM.loading)return;if(FM.posts&&!force){drawPosts();return;}FM.loading=true;FM.err="";drawPosts();
+ withApi(function(api){if(api===null){FM.loading=false;FM.err="Could not reach the forum. Check the internet connection.";drawPosts();return;}
+  if(!api){FM.loading=false;FM.err="The forum is not open yet. Please check again soon.";drawPosts();return;}
+  fetch(api+"?a=posts&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){FM.loading=false;if(!j||!Array.isArray(j.posts))throw 0;FM.posts=j.posts;drawPosts();})
+  .catch(function(){FM.loading=false;FM.err="Could not reach the forum. Check the internet connection.";drawPosts();});});}
+function wireSend(form,extra,after){form.addEventListener("submit",function(e){e.preventDefault();var st=$(".fstat",form),btn=$("button[type=submit]",form),fd={};
+ $$("input,select,textarea",form).forEach(function(x){if(x.name&&(x.type!=="radio"||x.checked))fd[x.name]=x.value;});
+ if((fd.msg||"").trim().length<3){st.textContent=ferr("short");return;}
+ var d=extra();Object.keys(fd).forEach(function(k){d[k]=fd[k];});if(fd.name)store("nick",fd.name.trim());
+ btn.disabled=true;st.textContent="Sending…";
+ fsend(d,function(r){btn.disabled=false;if(r&&r.ok){form.reset();var n=$("input[name=name]",form);if(n)n.value=store("nick")||"";st.textContent=d.kind==="feedback"?"Thank you. Your feedback has reached the authors.":"Thank you. Your post will appear after a moderator approves it.";if(after){after();setTimeout(drawPosts,2500);}}else st.textContent=ferr(r&&r.error);});});}
+function wireForum(code){var f=$("#fpost");if(!f)return;wireSend(f,function(){return {kind:"post"};});
+ $$("[data-ft]").forEach(function(b){b.addEventListener("click",function(){FM.type=b.dataset.ft;$$("[data-ft]").forEach(function(x){x.classList.toggle("pri",x===b);});drawPosts();});});
+ $("#fq").addEventListener("input",function(e){FM.q=e.target.value;drawPosts();});
+ $("#frefresh").addEventListener("click",function(){loadPosts(true);});
+ loadPosts(false);}
+function V_feedback(code){crumb([["Home","#home"],["Feedback"]]);if(code&&!ST[code])code="";
+ var h='<section class="sec"><div class="sec-h"><div><p class="eyebrow">Feedback</p><h2>Send feedback to the authors</h2></div><p>Tell us what works, what needs correcting and which stations you would like added. Feedback goes only to the authors and is never shown publicly. To discuss with other users, use the <a href="#forum'+(code?':'+code:'')+'">Forum</a>.</p></div>';
+ if(BUILD==="artifact")return h+webOnly("feedback form")+'</section>';
+ h+='<form class="card fform" id="ffb" novalidate><div class="cf">'+
+  '<label class="fl">About<select name="topic">'+FBTOPICS.map(function(t){return '<option'+(code&&t==="Error in a station"?' selected':'')+'>'+t+'</option>';}).join("")+'</select></label>'+
+  '<label class="fl">I am a<select name="role"><option value="">Prefer not to say</option>'+FBROLES.map(function(t){return '<option>'+t+'</option>';}).join("")+'</select></label>'+
+  '<fieldset class="fl wide frate"><legend>How useful is '+APP.name+'? <small>(optional)</small></legend>'+[1,2,3,4,5].map(function(n){return '<label><input type="radio" name="rating" value="'+n+'"><span>'+n+'★</span></label>';}).join("")+'</fieldset>'+
+  '<label class="fl wide">Station <small>(optional)</small><select name="station">'+stationOpts(code)+'</select></label>'+
+  '<label class="fl">Your name <small>(optional)</small><input name="name" maxlength="60" value="'+esc(store("nick")||"")+'" autocomplete="name"></label>'+
+  '<label class="fl">E-mail <small>(only if you want a reply)</small><input name="email" type="email" maxlength="120" autocomplete="email"></label>'+
+  '<label class="fl wide">Feedback<textarea name="msg" rows="5" maxlength="3000" required placeholder="For a correction, say which step and what it should read, with the reference if you have it"></textarea></label>'+hp()+'</div>'+
+  '<div class="frow"><button class="btn pri" type="submit">Send feedback</button><span class="note fstat" aria-live="polite"></span></div></form></section>';
+ setTimeout(function(){var f=$("#ffb");if(f)wireSend(f,function(){return {kind:"feedback"};});},0);return h;}
+
 /* ---------- router ---------- */
-var TABS=[["home","Stations"],["practice","Practice"],["interpret","Interpret"],["standard-definitions","Standard definitions"],["definitions","OSCE terms"],["templates","Templates"],["pictures","Pictures"],["references","References"],["about","About"]];
+var TABS=[["home","Stations"],["practice","Practice"],["interpret","Interpret"],["standard-definitions","Standard definitions"],["definitions","OSCE terms"],["templates","Templates"],["pictures","Pictures"],["references","References"],["forum","Forum"],["about","About"]];
 function route(){
  stopTimer();
  var h=(location.hash||"#home").slice(1)||"home",html,tab="home";
@@ -3499,6 +3590,8 @@ function route(){
  else if(h==="references"){html=V_refs();tab="references";}
  else if(h==="about"){html=V_about();tab="about";}
  else if(h==="install"){html=V_install();tab="about";}
+ else if(h==="forum"||h.indexOf("forum:")===0){html=V_forum(h.slice(6));tab="forum";}
+ else if(h==="feedback"||h.indexOf("feedback:")===0){html=V_feedback(h.slice(9));tab="forum";}
  else html=V_404();
  $("#main").innerHTML=html;drawNav();
  $$(".tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
@@ -3508,7 +3601,7 @@ function route(){
 function header(){
  $("#top").innerHTML='<div class="wrap top-in"><a class="brand" href="#home" aria-label="'+APP.name+' home">'+LOGO+'<span><b>'+APP.name+'</b><small>'+esc(APP.tag)+'</small></span></a><nav class="tabs" aria-label="Sections">'+TABS.map(function(t){return '<a href="#'+t[0]+'">'+t[1]+'</a>';}).join("")+'</nav><button class="thm" type="button" id="thm" aria-label="Colour theme" title="Colour theme"></button></div>';
  $("#band").innerHTML='<nav class="wrap band-in" aria-label="Choose level, domain and station"><div class="nsels" id="navSel"></div><div class="srch" role="search"><input id="q" type="search" placeholder="Search stations, calculators, definitions" aria-label="Search all stations" autocomplete="off"><div class="sres" id="sres" hidden></div></div></nav>';
- $("#foot").innerHTML='<div class="credit"><span class="wl">'+WLMARK+'<b>'+esc(CREDIT)+'</b></span><span>'+esc(ORG)+'.</span><span>'+esc(COPYR)+' Version '+APP.version+'. <a href="#install">Get the app</a> · <a href="'+SITE+'">'+SITE.replace("https://","").replace(/\/$/,"")+'</a></span><nav aria-label="WizeLabs suite"><b>'+APP.name+'</b>'+SUITE.map(function(x){return x.u?'<a href="'+x.u+'">'+esc(x.n)+'</a>':'<span>'+esc(x.n)+'</span>';}).join("")+'</nav></div>';
+ $("#foot").innerHTML='<div class="credit"><span class="wl">'+WLMARK+'<b>'+esc(CREDIT)+'</b></span><span>'+esc(ORG)+'.</span><span>'+esc(COPYR)+' Version '+APP.version+'. <a href="#install">Get the app</a> · <a href="#forum">Forum</a> · <a href="#feedback">Feedback</a> · <a href="'+SITE+'">'+SITE.replace("https://","").replace(/\/$/,"")+'</a></span><nav aria-label="WizeLabs suite"><b>'+APP.name+'</b>'+SUITE.map(function(x){return x.u?'<a href="'+x.u+'">'+esc(x.n)+'</a>':'<span>'+esc(x.n)+'</span>';}).join("")+'</nav></div>';
  var q=$("#q"),r=$("#sres");
  q.addEventListener("input",function(){var v=q.value.toLowerCase().trim();if(v.length<2){r.hidden=true;return;}
   var hits=ORDER.filter(function(c){var s=ST[c];return (c+" "+s.t+" "+s.k+" "+s.m+" "+DOM[s.dom].t).toLowerCase().indexOf(v)>=0;}).slice(0,20);

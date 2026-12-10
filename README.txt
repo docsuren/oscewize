@@ -1,4 +1,4 @@
-OSCEwize – OSCE and OSPE stations in Community Medicine, website version 2.1
+OSCEwize – OSCE and OSPE stations in Community Medicine, website version 2.2
 A WizeLabs initiative of WizeLabs Health.
 Created and compiled by Dr Surendran Venkataraman and Dr Angusubalakshmi Rajasivachalam. (c) 2026 WizeLabs Health. All rights reserved.
 
@@ -11,6 +11,8 @@ address: ask for the files to be rebuilt with the new address.
 index.html             The application (works offline after the first visit)
 manifest.webmanifest   Makes the site installable as an app (Install / Add to Home screen)
 sw.js                  Offline use. Its version number changes with each release
+config.json            Address of the forum ("api"). Edit it on GitHub after setting up the forum script;
+                       do not replace it when you upload a new release, or the forum address is lost
 OSCEwize.apk           The Android app offered on the "Get the app" page
 icon-192.png, icon-512.png, maskable-512.png, favicon-48.png   Icons
 .nojekyll              Tells GitHub Pages to publish the files exactly as they are
