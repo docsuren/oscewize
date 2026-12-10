@@ -1,0 +1,36 @@
+{
+ "name": "OSCEwize – OSCE and OSPE in Community Medicine",
+ "short_name": "OSCEwize",
+ "description": "OSCEwize: 222 OSCE and OSPE stations in Community Medicine for MBBS and MD, with step-by-step marks, how-to notes, calculators, datasets, definitions and a mock circuit timer. Works offline. A WizeLabs initiative of WizeLabs Health. Created and compiled by Dr Surendran Venkataraman and Dr Angusubalakshmi Rajasivachalam.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F3F6F7",
+ "theme_color": "#16426F",
+ "lang": "en-IN",
+ "categories": [
+  "education",
+  "medical"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
